@@ -178,3 +178,4 @@ h3 { font-size: 20px; margin-bottom: 10px; }
 .detail-visual.has-screenshot .project-screenshot { border-radius: 23px; }
 .detail-visual.no-screenshot { display: grid; place-items: center; min-height: 410px; padding: 40px; }
 @media (max-width: 720px) { .project-gallery-grid { grid-template-columns: 1fr; }.project-card .project-card-details { width: 100%; margin-left: 0; }.project-card.large .project-visual.has-screenshot { min-height: 0; padding: 0; }.detail-visual.no-screenshot { min-height: 260px; }.project-gallery-section { padding-bottom: 60px; } }
+.form-error { color: #b3261e; background: #fdf2f1; border: 1px solid #f3cfcb; border-radius: 9px; padding: 11px 13px; font-size: 11.5px; font-weight: 700; line-height: 1.6; margin: 0 0 16px; }
