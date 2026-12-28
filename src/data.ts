@@ -114,7 +114,7 @@ export const services: Service[] = [
 ];
 
 export const journey = [
-  { year: 'Jul 2025', title: 'Backend Developer Intern', detail: 'Longsys / Longswitch Software Solutions' },
+  { year: 'Jul 2025', title: 'Backend Developer Intern', detail: 'Longswitch Software Solutions' },
   { year: 'Jan 2026', title: '6 months of hands-on experience', detail: 'REST APIs, authentication, database operations and integrations' },
   { year: 'Now', title: 'Junior Developer & Freelancer', detail: 'Building useful products and growing through every project' },
 ];

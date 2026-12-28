@@ -1,5 +1,4 @@
-import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
+import { ReactNode, useEffect, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   ArrowLeft,
@@ -11,7 +10,6 @@ import {
   CalendarDays,
   Check,
   Code2,
-  Download,
   ExternalLink,
   FileText,
   Github,
@@ -22,17 +20,13 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  Send,
   Sparkles,
   X,
 } from 'lucide-react';
 import { contactEmail, education, journey, projects, services, skillGroups, socialLinks, techStack, type Project, type Service } from './data';
 
-const emailJsConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-};
+const emailLink = 'mailto:anshikha19.dev@gmail.com?subject=Portfolio%20Inquiry';
+const heroImage = 'https://images.pexels.com/photos/12662876/pexels-photo-12662876.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1100';
 
 const navItems = [
   { label: 'Home', path: '/' },
@@ -40,7 +34,6 @@ const navItems = [
   { label: 'Projects', path: '/projects' },
   { label: 'Skills', path: '/skills' },
   { label: 'Services', path: '/services' },
-  { label: 'Resume', path: '/resume' },
   { label: 'Contact', path: '/contact' },
 ];
 
@@ -77,7 +70,6 @@ function renderPage(path: string, navigate: (path: string) => void) {
   if (path === '/projects') return <ProjectsPage navigate={navigate} />;
   if (path === '/skills') return <SkillsPage navigate={navigate} />;
   if (path === '/services') return <ServicesPage navigate={navigate} />;
-  if (path === '/resume') return <ResumePage navigate={navigate} />;
   if (path === '/contact') return <ContactPage />;
   return <HomePage navigate={navigate} />;
 }
@@ -126,7 +118,7 @@ function HomePage({ navigate }: { navigate: (path: string) => void }) {
             <div className="button-row">
               <ActionButton label="View my projects" icon={ArrowRight} onClick={() => navigate('/projects')} variant="primary" />
               <ActionButton label="Hire me" icon={Mail} onClick={() => navigate('/contact')} variant="secondary" />
-              <a className="text-link resume-link" href="/anshikha-maurya-resume.pdf" download><Download size={16} /> Download resume</a>
+              <a className="text-link email-link" href={emailLink}><Mail size={16} /> Send Me an Email</a>
             </div>
             <div className="hero-proof"><span><span className="proof-dot" />Available for freelance projects</span><span className="proof-divider" /><span>Surat + Remote</span></div>
           </div>
@@ -156,24 +148,7 @@ function HeroArt() {
     <div className="hero-art-wrap" aria-label="Illustration of a developer working at a laptop">
       <div className="art-blob blob-one" /><div className="art-blob blob-two" /><div className="art-grid-lines" />
       <div className="floating-tech tech-js">JS</div><div className="floating-tech tech-react"><Atom size={25} /></div><div className="floating-tech tech-node">JS<span className="node-hex" /></div><div className="floating-tech tech-code"><Code2 size={17} /></div>
-      <svg className="developer-illustration" viewBox="0 0 560 500" role="img" aria-label="Friendly developer working at a laptop">
-        <ellipse cx="282" cy="451" rx="186" ry="21" fill="#dcd5f2" opacity=".7" />
-        <path d="M121 421c45-24 108-29 157-14 44 13 85 12 144-7 34-11 68-9 94 6v20H121v-5Z" fill="#ffffff" stroke="#dfd8f2" strokeWidth="3" />
-        <path d="M154 418h271l-21 24H174l-20-24Z" fill="#8c75c9" /><path d="M182 420h215" stroke="#b8a7e3" strokeWidth="3" strokeLinecap="round" />
-        <path d="M245 214c-2-46 22-90 71-101 44-10 78 15 88 55 11 44-2 85-37 104-31 25-90 8-106-29-7-17-14-14-16-29Z" fill="#f6c8ae" stroke="#382b55" strokeWidth="4" />
-        <path d="M245 219c-14-32-4-93 27-115 33-24 93-21 119 17 15 22 14 55 5 80-5-21-13-40-26-57-20 24-52 32-83 30-11 19-20 36-15 59-13 0-23-5-27-14Z" fill="#302646" />
-        <path d="M332 210c22-11 49-18 69-13-8 14-15 22-31 28" fill="#f6c8ae" stroke="#382b55" strokeWidth="3" />
-        <circle cx="301" cy="205" r="4" fill="#382b55" /><circle cx="365" cy="201" r="4" fill="#382b55" /><path d="M325 230c10 6 18 6 27-1" fill="none" stroke="#b9686e" strokeWidth="3" strokeLinecap="round" />
-        <path d="M249 271c22 18 74 26 111 0 39 22 61 51 70 112H198c4-53 16-88 51-112Z" fill="#8668cf" stroke="#382b55" strokeWidth="4" /><path d="M266 283c8 39 10 67 10 100" stroke="#b39be5" strokeWidth="3" /><path d="M344 285c-9 37-10 66-10 98" stroke="#b39be5" strokeWidth="3" />
-        <path d="M251 285c-29 20-40 53-42 84l50 7 16-59" fill="#9d7fe0" stroke="#382b55" strokeWidth="4" /><path d="M357 288c30 12 44 42 47 76l-45 10-22-55" fill="#9d7fe0" stroke="#382b55" strokeWidth="4" />
-        <path d="M199 355c14 2 29 8 45 17l-3 20-55-11c-8-2-11-11-5-17 5-6 11-9 18-9Z" fill="#f6c8ae" stroke="#382b55" strokeWidth="4" /><path d="M388 354c-17 4-31 12-44 23l6 17 52-18c8-3 9-13 3-18-5-5-10-6-17-4Z" fill="#f6c8ae" stroke="#382b55" strokeWidth="4" />
-        <path d="M216 363c11 4 20 10 28 17" fill="none" stroke="#d69c86" strokeWidth="3" /><path d="M358 367c-8 4-14 9-20 16" fill="none" stroke="#d69c86" strokeWidth="3" />
-        <path d="M226 385c-24 11-36 20-50 34l-12 18h43l59-38" fill="#6d54b6" stroke="#382b55" strokeWidth="4" /><path d="M369 386c25 8 40 17 55 31l13 20h-42l-60-35" fill="#6d54b6" stroke="#382b55" strokeWidth="4" />
-        <path d="M147 411c18-3 42-3 64 0v8h-65c-6 0-6-7 1-8Z" fill="#f6c8ae" stroke="#382b55" strokeWidth="3" /><path d="M406 411c-17-3-40-1-61 4v7h64c6 0 5-9-3-11Z" fill="#f6c8ae" stroke="#382b55" strokeWidth="3" />
-        <rect x="208" y="327" width="145" height="80" rx="5" fill="#25233c" stroke="#382b55" strokeWidth="4" transform="rotate(-8 208 327)" /><path d="M229 375c20-14 42-17 67-20" stroke="#a992e2" strokeWidth="3" strokeLinecap="round" /><path d="M247 386c22-7 40-9 60-9" stroke="#6ac4bb" strokeWidth="3" strokeLinecap="round" /><circle cx="232" cy="343" r="4" fill="#f8cf67" />
-        <path d="M99 406c-22-31-30-69-13-105" fill="none" stroke="#467c5f" strokeWidth="7" strokeLinecap="round" /><path d="M84 339c-26 2-35-18-36-38 23-2 38 11 36 38Z" fill="#72a77a" stroke="#467c5f" strokeWidth="3" /><path d="M89 366c20-1 32-15 35-36-22-3-36 13-35 36Z" fill="#80b887" stroke="#467c5f" strokeWidth="3" /><path d="M85 314c-19-8-22-27-17-43 20 6 27 20 17 43Z" fill="#93c591" stroke="#467c5f" strokeWidth="3" />
-        <rect x="68" y="405" width="55" height="41" rx="5" fill="#d9b08b" stroke="#467c5f" strokeWidth="3" /><path d="M77 412h37v27H77z" fill="#e9c19b" />
-      </svg>
+      <img className="developer-illustration" src={heroImage} alt="3D illustration of a female developer working on a laptop" loading="eager" />
       <div className="art-caption"><span className="caption-line" /><span>curious by nature<br /><strong>careful by craft</strong></span></div>
     </div>
   );
@@ -199,41 +174,8 @@ function ServicesPage({ navigate }: { navigate: (path: string) => void }) {
   return <PageFrame><PageTitle kicker="Freelance services" title={<>Let’s make your<br /><span>next idea useful.</span></>} description="From a focused frontend build to a practical backend foundation, I can help turn a clear brief into a thoughtful digital product." action={<ActionButton label="Start a conversation" icon={ArrowRight} onClick={() => navigate('/contact')} variant="primary" />} /><div className="container page-content"><div className="services-grid">{services.map((service) => <ServiceCard key={service.title} service={service} navigate={navigate} />)}</div><div className="service-note"><div className="service-note-icon"><BriefcaseBusiness size={23} /></div><div><h3>Not sure where to start?</h3><p>Share what you’re trying to build and I’ll help you find a practical first step.</p></div><ActionButton label="Contact me" icon={ArrowUpRight} onClick={() => navigate('/contact')} variant="outline" /></div></div></PageFrame>;
 }
 
-function ResumePage({ navigate }: { navigate: (path: string) => void }) {
-  return <PageFrame><PageTitle kicker="Resume" title={<>A snapshot of<br /><span>my journey.</span></>} description="A concise look at my experience, education and the kind of work I’m excited to do next." action={<a className="action-button primary" href="/anshikha-maurya-resume.pdf" download><Download size={17} /> Download PDF</a>} /><div className="container page-content resume-layout"><div className="resume-main"><ResumeBlock title="Profile summary" icon={Sparkles}><p>I’m a passionate MERN Stack Developer focused on building responsive web applications, RESTful APIs and practical backend solutions. I enjoy learning new technologies and transforming ideas into functional digital products.</p></ResumeBlock><ResumeBlock title="Experience" icon={BriefcaseBusiness}><div className="resume-entry"><div className="resume-entry-top"><div><h3>Backend Developer Intern</h3><p>Longsys / Longswitch Software Solutions</p></div><span>Jul 2025 — Jan 2026</span></div><p>Worked on real-world backend functionality, REST APIs, authentication, database operations and API integrations.</p></div></ResumeBlock><ResumeBlock title="Education" icon={GraduationCap}><div className="resume-education-grid">{education.map((item) => <div className="resume-education-item" key={item.qualification}><span className="education-badge">{item.qualification}</span><div><h3>{item.school}</h3><p>Academic foundation in application development and technology.</p></div></div>)}</div></ResumeBlock><ResumeBlock title="Project experience" icon={Code2}><div className="resume-project-list">{projects.map((project) => <button key={project.id} onClick={() => navigate(`/projects/${project.id}`)}><span><strong>{project.name}</strong><small>{project.category}</small></span><ArrowUpRight size={17} /></button>)}</div></ResumeBlock></div><aside className="resume-sidebar"><div className="availability-card"><span className="status-dot" />Open to opportunities<h3>Let’s build something<br />meaningful.</h3><p>Available for junior developer roles and select freelance work in Surat or remotely.</p><ActionButton label="Get in touch" icon={ArrowRight} onClick={() => navigate('/contact')} variant="secondary" /></div><div className="resume-side-block"><SectionKicker label="Technical focus" /><div className="resume-focus-list">{['MERN stack development', 'RESTful API architecture', 'Authentication & access', 'Responsive product UI'].map((item) => <span key={item}><Check size={14} />{item}</span>)}</div></div></aside></div></PageFrame>;
-}
-
 function ContactPage() {
-  const contactFormRef = useRef<HTMLFormElement>(null);
-  const sendingRef = useRef(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [sendError, setSendError] = useState('');
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (sendingRef.current || !contactFormRef.current || !contactFormRef.current.reportValidity()) return;
-    if (!emailJsConfig.serviceId || !emailJsConfig.templateId || !emailJsConfig.publicKey) {
-      setSendError('The contact form is not configured yet. Please add the EmailJS settings before sending.');
-      return;
-    }
-
-    sendingRef.current = true;
-    setIsSending(true);
-    setSendError('');
-
-    try {
-      await emailjs.sendForm(emailJsConfig.serviceId, emailJsConfig.templateId, contactFormRef.current, { publicKey: emailJsConfig.publicKey });
-      contactFormRef.current.reset();
-      setSubmitted(true);
-    } catch {
-      setSendError('Your message could not be sent. Please try again or email me directly.');
-    } finally {
-      sendingRef.current = false;
-      setIsSending(false);
-    }
-  };
-  return <PageFrame><PageTitle kicker="Contact" title={<>Have a project<br /><span>in mind?</span></>} description="Tell me a little about what you’re making, what you need help with and where you’d like to go next." action={<a className="text-link" href={socialLinks.email}><Mail size={17} /> {contactEmail}</a>} /><div className="container page-content contact-layout"><div className="contact-sidebar"><div className="contact-card"><div className="contact-card-icon"><Mail size={21} /></div><span className="card-label">Prefer email?</span><h3>Say hello directly.</h3><a href={socialLinks.email}>{contactEmail}</a><p>This address is a replaceable placeholder for your preferred contact email.</p></div><div className="contact-links"><a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /><span>LinkedIn<small>Let’s connect professionally</small></span><ArrowUpRight size={16} /></a><a href={socialLinks.github} target="_blank" rel="noreferrer"><Github size={18} /><span>GitHub<small>See what I’m building</small></span><ArrowUpRight size={16} /></a><div className="location-note"><MapPin size={18} /><span>Based in Surat<br /><small>Available remotely</small></span></div></div></div><form className="contact-form" onSubmit={handleSubmit}>{submitted ? <div className="form-success"><div className="success-icon"><Check size={27} /></div><h3>Thanks for reaching out.</h3><p>Your message is ready to be connected to a form service. For now, I’ve captured the submission on this page.</p><button className="text-link" type="button" onClick={() => setSubmitted(false)}>Send another message <ArrowRight size={16} /></button></div> : <><div className="form-heading"><span className="card-label">Start a conversation</span><h3>What are you working on?</h3></div><div className="form-row"><label>Full name<input required name="name" placeholder="Your name" /></label><label>Email address<input required type="email" name="email" placeholder="you@example.com" /></label></div><label>Project type<select name="projectType" defaultValue=""><option value="" disabled>Select one</option><option>MERN stack web development</option><option>Frontend development</option><option>Backend or API development</option><option>Bug fixing or improvements</option><option>Something else</option></select></label><label>Message<textarea required name="message" rows={6} placeholder="Tell me a little about your idea..." /></label><button className="action-button primary form-submit" type="submit" disabled={isSending}><Send size={17} /> {isSending ? 'Sending...' : 'Send message'}</button>{sendError && <p className="form-error">{sendError}</p>}<p className="form-note">This form is ready to connect to your preferred form service.</p></>}</form></div></PageFrame>;
+  return <PageFrame><PageTitle kicker="Contact" title={<>Have a project<br /><span>in mind?</span></>} description="The quickest way to reach me is by email. I usually reply within a day or two." /><div className="container page-content contact-layout"><div className="contact-sidebar"><div className="contact-card"><div className="contact-card-icon"><Mail size={21} /></div><span className="card-label">Prefer email?</span><h3>Say hello directly.</h3><a href={emailLink}>{contactEmail}</a><p>Click the address to open your email app with my address already filled in.</p></div><div className="contact-links"><a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /><span>LinkedIn<small>Let’s connect professionally</small></span><ArrowUpRight size={16} /></a><a href={socialLinks.github} target="_blank" rel="noreferrer"><Github size={18} /><span>GitHub<small>See what I’m building</small></span><ArrowUpRight size={16} /></a><div className="location-note"><MapPin size={18} /><span>Based in Surat<br /><small>Available remotely</small></span></div></div></div><div className="contact-cta-card"><span className="card-label">Get in touch</span><h3>Let’s talk about your project.</h3><p>Have a project in mind or want to discuss an opportunity? I’d love to hear from you. Feel free to reach out directly through email!</p><a className="action-button primary contact-email-button" href={emailLink}><Mail size={17} /> Send Me an Email</a><span className="contact-cta-note">Opens your email app with my address filled in.</span></div></div></PageFrame>;
 }
 
 function ProjectDetailPage({ project, navigate }: { project: Project; navigate: (path: string) => void }) {
@@ -246,7 +188,7 @@ function PageIntro({ kicker, title, description, action, children }: { kicker: s
   return <PageFrame><PageTitle kicker={kicker} title={title} description={description} action={action} /><div className="container page-content">{children}<div className="about-content-grid"><div><SectionKicker label="A little context" /><h2>Making the complex<br /><span>feel approachable.</span></h2><p className="section-lead">During my internship, I worked on real-world backend functionality, REST APIs, authentication, database operations and API integrations. I enjoy building useful applications and continuously improving my technical skills.</p><div className="about-details"><span><MapPin size={16} /> Surat + Remote</span><span><CalendarDays size={16} /> Available for new work</span></div></div><div className="goals-card"><span className="card-label">What I’m working toward</span><h3>Becoming the kind of developer people can rely on.</h3><div className="goal-list"><span><Check size={15} /> Deeper backend architecture</span><span><Check size={15} /> Better product decisions</span><span><Check size={15} /> Useful, human experiences</span></div></div></div><div className="journey-section"><SectionKicker label="The journey so far" /><div className="journey-line">{journey.map((item, index) => <div className="journey-item" key={item.year}><div className="journey-marker">0{index + 1}</div><span>{item.year}</span><h3>{item.title}</h3><p>{item.detail}</p></div>)}</div></div><div className="education-section"><SectionKicker label="Education" /><div className="education-grid">{education.map((item, index) => <div className="education-card" key={item.qualification}><div className={`education-icon education-${index}`} >{index === 0 ? <GraduationCap size={23} /> : <BookOpen size={23} />}</div><span>{item.qualification}</span><h3>{item.school}</h3><p>Academic foundation for a career in software development.</p></div>)}</div></div></div></PageFrame>;
 }
 
-function PageTitle({ kicker, title, description, action }: { kicker: string; title: ReactNode; description: string; action: ReactNode }) {
+function PageTitle({ kicker, title, description, action }: { kicker: string; title: ReactNode; description: string; action?: ReactNode }) {
   return <section className="page-title-section"><div className="container page-title-grid"><div><SectionKicker label={kicker} /><h1>{title}</h1></div><div className="page-title-side"><p>{description}</p>{action}</div></div></section>;
 }
 
@@ -276,7 +218,6 @@ function ServiceCard({ service, navigate }: { service: Service; navigate: (path:
 
 function WorkBanner({ navigate }: { navigate: (path: string) => void }) { return <section className="container work-banner"><div className="banner-sparkle"><Sparkles size={22} /></div><div><SectionKicker label="Have something in mind?" /><h2>Let’s work together.</h2><p>Bring your idea, question or curious thought. I’d love to hear it.</p></div><ActionButton label="Get in touch" icon={ArrowRight} onClick={() => navigate('/contact')} variant="secondary" /></section>; }
 
-function ResumeBlock({ title, icon: Icon, children }: { title: string; icon: LucideIcon; children: ReactNode }) { return <section className="resume-block"><div className="resume-block-title"><Icon size={19} /><h2>{title}</h2></div>{children}</section>; }
 function DetailBlock({ title, children }: { title: string; children: ReactNode }) { return <section className="detail-block"><SectionKicker label={title} />{children}</section>; }
 
 function ActionButton({ label, icon: Icon, onClick, variant }: { label: string; icon: LucideIcon; onClick: () => void; variant: 'primary' | 'secondary' | 'outline' }) { return <button className={`action-button ${variant}`} onClick={onClick}>{label}<Icon size={16} /></button>; }
